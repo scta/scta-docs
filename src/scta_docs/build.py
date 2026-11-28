@@ -140,6 +140,8 @@ def build(out: Path, *, remote: bool = False, routes: str | None = None, root: P
         for page in sec.pages:
             _write(out, page.url, env.get_template("page.html").render(
                 section=sec, page=page, nav_current=sec.nav))
+    # Served by the web server for any missing path (see deploy/nginx.conf), so its links are root-relative.
+    (out / "404.html").write_text(env.get_template("404.html").render(sections=sections, nav_current=None))
     return report
 
 

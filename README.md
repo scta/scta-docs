@@ -52,17 +52,41 @@ in `../.claude/launch.json`. Links to the rest of the site (header, footer) go t
 .venv/bin/python -m scta_docs build --remote --strict
 ```
 
-The published build: every import from GitHub at its `ref`, failing on any warning (missing source,
-unresolvable link). Output in `dist/`, served as static files at `/docs` and `/community` (a Traefik
-rule to a static server).
+Every import from GitHub at its `ref`, failing on any warning (missing source, unresolvable link). This
+is the goal for published builds; until scta-theme, scta-api and scta-interpretation have GitHub
+remotes, releases build from the local checkouts instead (below).
 
 ```bash
 .venv/bin/pytest
 ```
 
+## Deploy
+
+The site is static files in an nginx image (`Dockerfile`, `deploy/nginx.conf`), run on the Nomad cluster
+as the `scta-docs` job. Traefik sends `scta.info/docs*` and `scta.info/community*` to it; the rest of
+scta.info stays with sctasite.
+
+```bash
+scripts/release.sh                  # strict build into dist/, then an amd64 image, loaded locally
+docker run --rm -p 8031:8080 docker.io/jeffreycwitt/scta-docs:latest   # try it: localhost:8031/docs/
+scripts/release.sh --push           # the same, pushed to Docker Hub as :<date>-<commit> and :latest
+```
+
+Then, from `../scta-nomad` (on the Loyola VPN): `scripts/deploy.sh scta-docs -var image_tag=<tag>`.
+A content change is a new image: commit, `release.sh --push`, deploy.
+
+- `dist/` is built **before** the image, on this machine, because the build reads `../scta-theme` and
+  local-only checkouts. The image holds no Python.
+- The job file is `../scta-nomad/jobs/scta-docs.nomad`; `scta-docs.nomad` here is a gitignored symlink
+  to it (`../scta-nomad/scripts/link-apps.sh`). Deploy from scta-nomad, not from here.
+- Links to the rest of the site (`/`, `/resource/...`, `/api/...`) are root-relative, so they work once
+  scta-catalogue and scta-api are deployed on scta.info; until then they reach the old scta-site.
+- nginx answers `/health` for the Nomad check, redirects `/docs` → `/docs/` with a relative `Location`,
+  and serves `404.html` (built with the site) for missing pages.
+
 ## Notes
 
-- scta-api has no GitHub remote yet, so its two pages (resource API, OAI-PMH) import only from the local
+- scta-api and scta-interpretation have no GitHub remote yet, so their pages (resource API, OAI-PMH, interpretation API) import only from the local
   checkout; a `--remote` build skips them with a warning.
 - Imported content still has upstream gaps (e.g. links to `#expressiondivision` in the RDF schema, which
   has no such heading). Fix them in their repositories.

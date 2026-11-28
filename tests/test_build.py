@@ -132,3 +132,18 @@ def test_imported_page_shows_provenance(site):
         pytest.skip("no imported sources available")
     html = (out / imported[0].url.strip("/") / "index.html").read_text()
     assert "Imported from" in html
+
+
+def test_404_page_links_root_relative(site):
+    out, _ = site
+    html = (out / "404.html").read_text()
+    assert "Page not found" in html and 'name="robots" content="noindex"' in html
+    assert 'href="/docs/"' in html and 'href="/community/"' in html
+
+
+def test_section_cards_name_the_source_repository(site):
+    out, report = site
+    if not any(p.slug == "interpretation-api" for p in report.pages):
+        pytest.skip("scta-interpretation checkout not available")
+    html = (out / "docs/index.html").read_text()
+    assert "From scta-interpretation" in html

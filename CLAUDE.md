@@ -18,4 +18,7 @@ the ecosystem.
 - Every page in `site.toml` has a slug that stays stable (it is a public URL). Policies keep the old
   community.scta.info paths (`/community/policy/<name>/`) so redirects are simple.
 - Tests: `.venv/bin/pytest`. Preview: `.venv/bin/python -m scta_docs serve` (port 8030).
+- **Deploy:** `scripts/release.sh [--push]` builds `dist/` and the nginx image; the Nomad job is
+  `../scta-nomad/jobs/scta-docs.nomad` (`scta-docs.nomad` here is a symlink; deploy from scta-nomad).
+  Pushing the image and deploying are the user's call. See README "Deploy".
 - Git: local repo, no remote yet; don't push.

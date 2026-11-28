@@ -33,7 +33,7 @@
       <a class="scta-card" href="{{ link(p.url) }}">
         <h3>{{ p.title }}</h3>
         {% if p.description %}<p>{{ p.description }}</p>{% endif %}
-        <span class="scta-card-meta">{% if p.source.origin != "content" %}From {{ p.source.repo or "scta-api" }}{% else %}Read{% endif %}</span>
+        <span class="scta-card-meta">{% if p.source.origin != "content" %}From {{ p.source.repo or p.source.tree.split('/')[-1] }}{% else %}Read{% endif %}</span>
       </a>
     {% endfor %}
     </div>

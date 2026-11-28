@@ -1,0 +1,29 @@
+{% extends "scta_theme/layout.html" %}
+
+{% block title %}Page not found{% endblock %}
+
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block style %}{% include "docs.css" %}{% endblock %}
+
+{% block main %}
+<header class="scta-mast">
+  <div class="scta-wrap">
+    <p class="scta-eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p class="scta-mast-desc">There is no page at this address. It may have moved when the documentation
+      and community pages came to scta.info.</p>
+  </div>
+</header>
+
+<div class="scta-wrap">
+  <div class="scta-prose section-intro">
+    <ul>
+    {% for sec in sections %}
+      <li><a href="{{ link(sec.path + '/') }}">{{ sec.title }}</a></li>
+    {% endfor %}
+      <li><a href="{{ link('/') }}">The SCTA home page</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
