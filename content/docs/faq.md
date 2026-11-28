@@ -43,6 +43,8 @@ linked-data clients, so you can link to SCTA resources and fetch their descripti
 - the [resource API](../resource-api/) gives any resource as JSON-LD, Turtle, RDF/XML or N-Triples;
 - the SPARQL endpoint at [sparql.scta.info](https://sparql.scta.info) lets you query the whole graph;
 - IIIF manifests let any IIIF viewer show the manuscripts with their transcriptions;
+- the [interpretation API](../interpretation-api/) gives short generated summaries, claims and concepts
+  for parts of the texts, from a paragraph up to a whole work;
 - the TEI texts themselves are on GitHub, in [scta-texts](https://github.com/scta-texts).
 
 [Using the data](../using-the-data/) has examples.

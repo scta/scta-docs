@@ -60,6 +60,14 @@ repo = ""
 ref = "main"
 path = "docs/oai.md"
 local = "../scta-api"
+[[section.group.page]]
+slug = "interpretation-api"
+title = "Interpretation API"
+description = "Generated summaries, claims and concepts for SCTA texts, from a paragraph up to a whole work."
+repo = ""                      # scta-interpretation has no GitHub remote yet: local checkout only
+ref = "main"
+path = "docs/api.md"
+local = "../scta-interpretation"
 
 [[section.group]]
 title = "Data formats"
