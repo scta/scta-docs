@@ -45,7 +45,15 @@ linked-data clients, so you can link to SCTA resources and fetch their descripti
 - IIIF manifests let any IIIF viewer show the manuscripts with their transcriptions;
 - the TEI texts themselves are on GitHub, in [scta-texts](https://github.com/scta-texts).
 
-[Using the data](../using-the-data/) has examples. The repositories are licensed under
+[Using the data](../using-the-data/) has examples.
+
+You don't have to start from scratch. [LombardPress Components](https://components.lombardpress.org)
+are ready-made, modular web components (text views, citation tables, collation tables, manuscript
+surfaces with their transcriptions, text comparisons, search, and
+more) that already use these APIs. Browse and try them at components.lombardpress.org, and drop the
+prebuilt pieces into your own site (the `lbp-components` package).
+
+The repositories are licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); see the
 [data management policy](/community/policy/data-management/).
 
