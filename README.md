@@ -63,7 +63,7 @@ remotes, releases build from the local checkouts instead (below).
 ## Deploy
 
 The site is static files in an nginx image (`Dockerfile`, `deploy/nginx.conf`), run on the Nomad cluster
-as the `scta-docs` job. Traefik sends `scta.info/docs*` and `scta.info/community*` to it; the rest of
+as the `scta-docs` job (live since 2026-11-28). Traefik sends `scta.info/docs*` and `scta.info/community*` to it; the rest of
 scta.info stays with sctasite.
 
 ```bash
