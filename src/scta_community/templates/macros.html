@@ -1,0 +1,34 @@
+{% macro provenance(src) %}
+{% if src and src.origin != "content" %}
+{% set parts = [] %}
+{% if src.ref %}{% set _ = parts.append(src.ref ~ (" @ " ~ src.commit if src.commit else "")) %}{% endif %}
+{% if src.date %}{% set _ = parts.append(src.date) %}{% endif %}
+<p class="scta-mast-meta">Imported from {% if src.view_url %}<a href="{{ src.view_url }}">{{ src.repo }}</a>{% else %}<code>{{ src.tree.split('/')[-1] }}</code>{% endif %} · <code>{{ src.path }}</code>{% for p in parts %} · {{ p }}{% endfor %}{% if src.dirty %} · <strong>uncommitted local changes</strong>{% endif %}{% if src.view_url %} · <a href="{{ src.view_url }}">Edit on GitHub</a>{% endif %}</p>
+{% elif src and src.date %}
+<p class="scta-mast-meta">Updated {{ src.date }}{% if src.view_url %} · <a href="{{ src.view_url }}">Edit on GitHub</a>{% endif %}</p>
+{% endif %}
+{% endmacro %}
+
+{% macro nav_groups(section, current) %}
+{% for group in section.groups if group.pages %}
+<h2>{{ group.title }}</h2>
+<ul>
+  {% for p in group.pages %}
+  <li><a href="{{ link(p.url) }}"{% if p is sameas current %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endfor %}
+{% endmacro %}
+
+{% macro sidebar(section, current) %}
+{# Wide screens: the full list beside the text. Small screens: a closed menu above it. #}
+<nav class="doc-nav" aria-label="{{ section.title }}">
+{{ nav_groups(section, current) }}
+</nav>
+<details class="doc-nav-mobile">
+  <summary>{{ section.title }}: all pages</summary>
+  <nav aria-label="{{ section.title }} (menu)">
+{{ nav_groups(section, current) }}
+  </nav>
+</details>
+{% endmacro %}

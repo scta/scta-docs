@@ -1,0 +1,162 @@
+# What scta-community2 builds: sections (served at their own path on scta.info), groups, pages.
+#
+# A page is either written here:      file = "content/..."
+# or imported from another repository: repo = "owner/name", ref = "branch or tag", path = "file in repo",
+#                                      local = "../checkout" (optional; used when present, unless --remote)
+# Optional on any page: title, description. See content/docs/writing-docs.md.
+
+[site]
+# This repository on GitHub, for "edit this page" links on pages written here. Empty until it has a remote.
+repo = ""
+ref = "main"
+
+# ---------------------------------------------------------------- docs
+[[section]]
+key = "docs"
+path = "/docs"
+title = "Documentation"
+nav = "Docs"
+intro = "content/docs/index.md"
+
+[[section.group]]
+title = "Getting started"
+[[section.group.page]]
+slug = "overview"
+file = "content/docs/overview.md"
+[[section.group.page]]
+slug = "using-the-data"
+file = "content/docs/using-the-data.md"
+
+[[section.group]]
+title = "APIs"
+[[section.group.page]]
+slug = "resource-api"
+title = "Resource API"
+description = "Every SCTA resource as JSON-LD, Turtle, RDF/XML or N-Triples, at its own URI."
+repo = ""                      # scta-api has no GitHub remote yet: imported from the local checkout only
+ref = "main"
+path = "docs/resource-api.md"
+local = "../scta-api"
+[[section.group.page]]
+slug = "oai"
+title = "OAI-PMH"
+description = "The SCTA's records for library aggregators such as WorldCat."
+repo = ""
+ref = "main"
+path = "docs/oai.md"
+local = "../scta-api"
+
+[[section.group]]
+title = "Data formats"
+[[section.group.page]]
+slug = "edf"
+title = "Expression Description Files (EDF)"
+description = "A work's structure: the hierarchy of its parts and how they relate."
+repo = "scta/edf-schema"
+ref = "master"
+path = "docs_source/project-desc-file.md"
+local = "../edf-schema"
+[[section.group.page]]
+slug = "cdf"
+title = "Codex Description Files (CDF)"
+description = "A codex, its surfaces, and how they map to the items of a text."
+repo = "scta/cdf-schema"
+ref = "master"
+path = "readme.md"
+local = "../cdf-schema"
+[[section.group.page]]
+slug = "tdf"
+title = "Transcription Description Files (TDF)"
+description = "Which transcriptions belong to which edition items."
+repo = "scta/tdf-schema"
+ref = "master"
+path = "readme.md"
+local = "../tdf-schema"
+
+[[section.group]]
+title = "LombardPress Schema"
+[[section.group.page]]
+slug = "lombardpress"
+title = "Introduction"
+description = "The TEI customization that SCTA transcriptions follow."
+repo = "lombardpress/lombardpress-schema"
+ref = "master"
+path = "docs/intro-to-lbp-schema.md"
+local = "../../LombardPress/lombardpress-schema"
+[[section.group.page]]
+slug = "lombardpress-critical"
+title = "Critical transcriptions"
+description = "Guidelines for encoding critical editions."
+repo = "lombardpress/lombardpress-schema"
+ref = "master"
+path = "docs/critical.md"
+local = "../../LombardPress/lombardpress-schema"
+[[section.group.page]]
+slug = "lombardpress-diplomatic"
+title = "Diplomatic transcriptions"
+description = "Guidelines for encoding a single witness."
+repo = "lombardpress/lombardpress-schema"
+ref = "master"
+path = "docs/diplomatic.md"
+local = "../../LombardPress/lombardpress-schema"
+
+[[section.group]]
+title = "SCTA RDF schema"
+[[section.group.page]]
+slug = "rdf-classes"
+title = "Classes"
+description = "The kinds of resource in the SCTA graph."
+repo = "scta/scta-rdf-schema"
+ref = "master"
+path = "docs_source/scta-rdf-schema.md"
+local = "../scta-rdf-schema"
+[[section.group.page]]
+slug = "rdf-properties"
+title = "Properties"
+description = "Every property used in the SCTA graph."
+repo = "scta/scta-rdf-schema"
+ref = "master"
+path = "docs_source/properties-list.md"
+local = "../scta-rdf-schema"
+
+[[section.group]]
+title = "About these docs"
+[[section.group.page]]
+slug = "writing-docs"
+file = "content/docs/writing-docs.md"
+
+# ---------------------------------------------------------------- community
+[[section]]
+key = "community"
+path = "/community"
+title = "Community"
+nav = "Community"
+intro = "content/community/index.md"
+
+[[section.group]]
+title = "Members"
+[[section.group.page]]
+slug = "members"
+file = "content/community/members.md"
+
+[[section.group]]
+title = "Policies"
+key = "policies"
+[[section.group.page]]
+slug = "policy/membership"
+file = "content/community/policy/membership.md"
+[[section.group.page]]
+slug = "policy/cla"
+file = "content/community/policy/cla.md"
+[[section.group.page]]
+slug = "policy/peer-review"
+file = "content/community/policy/peer-review.md"
+[[section.group.page]]
+slug = "policy/data-management"
+file = "content/community/policy/data-management.md"
+
+[[section.group]]
+title = "Support"
+[[section.group.page]]
+slug = "donate"
+file = "content/community/donate.md"

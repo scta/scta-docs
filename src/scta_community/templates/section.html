@@ -1,0 +1,43 @@
+{% extends "scta_theme/layout.html" %}
+
+{% block title %}{{ section.title }}{% endblock %}
+
+{% block head %}
+<link rel="canonical" href="{{ link(section.path + '/') }}">
+{% if intro and intro.meta.description %}<meta name="description" content="{{ intro.meta.description }}">{% endif %}
+{% endblock %}
+
+{% block style %}{% include "docs.css" %}{% endblock %}
+
+{% block main %}
+<header class="scta-mast">
+  <div class="scta-wrap">
+    <p class="scta-eyebrow">{{ section.nav }}</p>
+    <h1>{{ intro.title if intro and intro.title else section.title }}</h1>
+    {% if intro and intro.meta.description %}<p class="scta-mast-desc">{{ intro.meta.description }}</p>{% endif %}
+  </div>
+</header>
+
+<div class="scta-wrap">
+  {% if intro_html %}
+  <div class="scta-prose section-intro">
+{{ intro_html }}
+  </div>
+  {% endif %}
+
+  {% for group in section.groups if group.pages %}
+  <section class="section-group" id="{{ group.key }}">
+    <h2>{{ group.title }}</h2>
+    <div class="scta-grid">
+    {% for p in group.pages %}
+      <a class="scta-card" href="{{ link(p.url) }}">
+        <h3>{{ p.title }}</h3>
+        {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+        <span class="scta-card-meta">{% if p.source.origin != "content" %}From {{ p.source.repo or "scta-api" }}{% else %}Read{% endif %}</span>
+      </a>
+    {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

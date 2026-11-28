@@ -1,0 +1,55 @@
+{% extends "scta_theme/layout.html" %}
+{% import "macros.html" as m %}
+
+{% block title %}{{ page.title }} · {{ section.title }}{% endblock %}
+
+{% block head %}
+<link rel="canonical" href="{{ link(page.url) }}">
+{% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
+{% endblock %}
+
+{% block style %}{% include "docs.css" %}{% endblock %}
+
+{% block main %}
+<header class="scta-mast">
+  <div class="scta-wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="scta-trail">
+        <li><a href="{{ link(section.path + '/') }}">{{ section.title }}</a></li>
+        <li><a href="{{ link(section.path + '/') }}#{{ page.group.key }}">{{ page.group.title }}</a></li>
+      </ol>
+    </nav>
+    <p class="scta-eyebrow">{{ page.group.title }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="scta-mast-desc">{{ page.description }}</p>{% endif %}
+    {{ m.provenance(page.source) }}
+  </div>
+</header>
+
+<div class="scta-wrap doc-body">
+  {{ m.sidebar(section, page) }}
+
+  <article class="doc-main">
+    <div class="scta-prose">
+{{ page.html }}
+    </div>
+    {% if page.prev or page.next %}
+    <nav class="scta-pager" aria-label="Previous and next page">
+      <span>{% if page.prev %}<small>Previous</small>← <a href="{{ link(page.prev.url) }}">{{ page.prev.title }}</a>{% endif %}</span>
+      <span>{% if page.next %}<small>Next</small><a href="{{ link(page.next.url) }}">{{ page.next.title }}</a> →{% endif %}</span>
+    </nav>
+    {% endif %}
+  </article>
+
+  {% if page.toc|length > 1 %}
+  <aside class="doc-toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+    {% for level, id, text in page.toc %}
+      <li class="l{{ level }}"><a href="#{{ id }}">{{ text }}</a></li>
+    {% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}
