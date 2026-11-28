@@ -2,7 +2,7 @@
 title: "Writing and importing documentation"
 description: "How these pages are built: Markdown written here, or imported from the repository that owns it."
 ---
-These pages are built by [scta-community2](https://github.com/scta/scta-community2) from Markdown. A page
+These pages are built by [scta-docs](https://github.com/scta/scta-docs) from Markdown. A page
 is either **written here**, in `content/`, or **imported** from another repository, so that a schema's or
 an API's documentation lives next to its code and is edited there.
 

@@ -117,7 +117,7 @@ def build(out: Path, *, remote: bool = False, routes: str | None = None, root: P
     for sec in sections:
         pages = sec.pages
         for n, page in enumerate(pages):
-            r = render.render(page.source, page_url_for, page.config.get("title"))
+            r = render.render(page.source, page_url_for, page.config.get("title"), env.globals["link"])
             page.title = r.title or page.slug
             page.description = page.config.get("description") or r.meta.get("description", "")
             page.html, page.toc = Markup(r.html), r.toc
@@ -134,7 +134,7 @@ def build(out: Path, *, remote: bool = False, routes: str | None = None, root: P
         if sec.intro:
             src = sources.from_content(root, sec.intro, site_repo, site_ref)
             report.inputs.add(src.local_file)
-            intro = render.render(src, page_url_for)
+            intro = render.render(src, page_url_for, site_link=env.globals["link"])
         _write(out, sec.path + "/", env.get_template("section.html").render(
             section=sec, intro=intro, intro_html=Markup(intro.html) if intro else "", nav_current=sec.nav))
         for page in sec.pages:

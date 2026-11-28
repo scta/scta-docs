@@ -1,4 +1,4 @@
-# What scta-community2 builds: sections (served at their own path on scta.info), groups, pages.
+# What scta-docs builds: sections (served at their own path on scta.info), groups, pages.
 #
 # A page is either written here:      file = "content/..."
 # or imported from another repository: repo = "owner/name", ref = "branch or tag", path = "file in repo",
@@ -24,8 +24,23 @@ title = "Getting started"
 slug = "overview"
 file = "content/docs/overview.md"
 [[section.group.page]]
+slug = "architecture"
+file = "content/docs/architecture.md"
+[[section.group.page]]
 slug = "using-the-data"
 file = "content/docs/using-the-data.md"
+[[section.group.page]]
+slug = "faq"
+file = "content/docs/faq.md"
+
+[[section.group]]
+title = "Contributing"
+[[section.group.page]]
+slug = "corrections"
+file = "content/docs/contributing/corrections.md"
+[[section.group.page]]
+slug = "pull-requests"
+file = "content/docs/contributing/pull-requests.md"
 
 [[section.group]]
 title = "APIs"

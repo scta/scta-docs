@@ -1,5 +1,5 @@
 [project]
-name = "scta-community2"
+name = "scta-docs"
 version = "0.1.0"
 description = "scta.info/docs and scta.info/community: a static site from Markdown, written here or imported from other repositories"
 requires-python = ">=3.12"
@@ -9,7 +9,7 @@ dependencies = ["scta-theme", "jinja2", "markdown-it-py", "mdit-py-plugins"]
 dev = ["pytest"]
 
 [project.scripts]
-scta-community2 = "scta_community.__main__:main"
+scta-docs = "scta_docs.__main__:main"
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -19,7 +19,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-scta_community = ["templates/*"]
+scta_docs = ["templates/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

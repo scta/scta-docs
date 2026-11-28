@@ -1,4 +1,4 @@
-"""scta-community2 build | serve. See README.md."""
+"""scta-docs build | serve. See README.md."""
 import argparse
 import sys
 from pathlib import Path
@@ -7,7 +7,7 @@ from . import build, serve
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="scta-community2", description=__doc__)
+    ap = argparse.ArgumentParser(prog="scta-docs", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="build the static site into dist/")
     b.add_argument("--out", type=Path, default=build.ROOT / "dist")

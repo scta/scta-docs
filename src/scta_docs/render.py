@@ -83,8 +83,9 @@ def kramdown_attributes(body: str) -> str:
     return "\n".join(out)
 
 
-def render(source: Source, page_url_for, title_hint: str | None = None) -> Rendered:
-    """page_url_for(tree, path) -> URL of the page built from that file, or None."""
+def render(source: Source, page_url_for, title_hint: str | None = None, site_link=None) -> Rendered:
+    """page_url_for(tree, path) -> URL of the page built from that file, or None.
+    site_link(path) -> URL for a site path ("/community/members/"), as the templates' link() makes it."""
     meta, body = front_matter(source.text)
     body = kramdown_attributes(body)
     # The page has its own <h1>. A leading H1 in the file is the title when none is given (or when it
@@ -110,7 +111,7 @@ def render(source: Source, page_url_for, title_hint: str | None = None) -> Rende
 
     html = MD.renderer.render(tokens, MD.options, {})
     warnings: list[str] = []
-    html = rewrite_links(html, source, page_url_for, warnings)
+    html = rewrite_links(html, source, page_url_for, warnings, site_link)
     html = fix_fragment_case(html)
     return Rendered(html, title, meta, toc, warnings)
 
@@ -128,12 +129,14 @@ def fix_fragment_case(html: str) -> str:
     return re.sub(r'href="#([^"]+)"', fix, html)
 
 
-def rewrite_links(html: str, source: Source, page_url_for, warnings: list[str]) -> str:
+def rewrite_links(html: str, source: Source, page_url_for, warnings: list[str], site_link=None) -> str:
     """Relative links in a file point at files in its own tree. Make them work here: a link to a file
     that is a page on this site goes to that page; anything else goes to the file on GitHub."""
 
     def fix(m: re.Match) -> str:
         attr, url = m.group(1), m.group(2)
+        if site_link and url.startswith("/") and not url.startswith("//"):
+            return f'{attr}="{site_link(url)}"'  # a site path: same routing as the templates
         if re.match(r"^([a-z][a-z0-9+.-]*:|#|/|\{)", url, re.I):
             return m.group(0)  # absolute, scheme, fragment, root path, or a template placeholder
         path, _, frag = url.partition("#")

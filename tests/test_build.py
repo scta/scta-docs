@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from scta_community import build, render
-from scta_community.sources import Source
+from scta_docs import build, render
+from scta_docs.sources import Source
 
 
 def src(text: str, path="docs/a.md", tree="scta/x", repo="scta/x", ref="main") -> Source:
@@ -59,6 +59,12 @@ def test_fragment_case_follows_github():
     assert 'href="#witdetail"' in r.html and 'id="witdetail"' in r.html
 
 
+def test_site_paths_get_site_routing():
+    r = render.render(src("[m](/community/members/) [r](/resource/lectio1)"), no_pages,
+                      site_link=lambda p: "http://cat" + p if p.startswith("/resource") else p)
+    assert 'href="/community/members/"' in r.html and 'href="http://cat/resource/lectio1"' in r.html
+
+
 def test_relative_links():
     pages = {("scta/x", "docs/b.md"): "/docs/b/"}
     r = render.render(src("""\
@@ -108,6 +114,15 @@ def test_pages_use_the_shared_theme_and_link_root_relative(site):
     assert 'href="/community/policy/membership/#association-member"' in html
     membership = (out / "community/policy/membership/index.html").read_text()
     assert 'id="association-member"' in membership
+
+
+def test_faq_and_architecture(site):
+    out, _ = site
+    faq = (out / "docs/faq/index.html").read_text()
+    assert 'href="/community/policy/membership/#association-member"' in faq
+    arch = (out / "docs/architecture/index.html").read_text()
+    assert "<svg" in arch and "<figcaption>" in arch  # the inline diagram survives Markdown
+    assert "<p><svg" not in arch
 
 
 def test_imported_page_shows_provenance(site):
