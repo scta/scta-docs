@@ -45,7 +45,10 @@ linked-data clients, so you can link to SCTA resources and fetch their descripti
 - IIIF manifests let any IIIF viewer show the manuscripts with their transcriptions;
 - the [interpretation API](../interpretation-api/) gives short generated summaries, claims and concepts
   for parts of the texts, from a paragraph up to a whole work;
-- the TEI texts themselves are on GitHub, in [scta-texts](https://github.com/scta-texts).
+- the TEI texts themselves are on GitHub, in [scta-texts](https://github.com/scta-texts);
+- for computational work over many texts at once, the whole corpus and models trained on it are on
+  [Hugging Face](https://huggingface.co/datasets/scta/scta-corpus), and the Python package
+  [scta-scikit](../scta-scikit/) loads, searches and compares them.
 
 [Using the data](../using-the-data/) has examples.
 

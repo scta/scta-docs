@@ -70,6 +70,17 @@ path = "docs/api.md"
 local = "../scta-interpretation"
 
 [[section.group]]
+title = "Datasets and libraries"
+[[section.group.page]]
+slug = "scta-scikit"
+title = "scta-scikit and the corpus on Hugging Face"
+description = "The whole corpus and its models, downloaded once; load, search and compare texts in Python or from the shell."
+repo = "scta/scta-scikit"
+ref = "main"
+path = "readme.md"
+local = "../scta-scikit"
+
+[[section.group]]
 title = "Data formats"
 [[section.group.page]]
 slug = "edf"

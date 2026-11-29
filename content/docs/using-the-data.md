@@ -1,6 +1,6 @@
 ---
 title: "Using the data"
-description: "Look up any resource by its URI, in HTML or RDF; query the graph; load manuscripts in a IIIF viewer; read summaries of the texts."
+description: "Look up any resource by its URI, in HTML or RDF; query the graph; load manuscripts in a IIIF viewer; read summaries of the texts; download the whole corpus."
 ---
 ## Every URI dereferences
 
@@ -59,6 +59,22 @@ the sections worth reading in full.
 
 ```bash
 curl 'https://scta.info/api/interpretation/v1/interpretations/ta-l1d37q1?field=summary'
+```
+
+## The whole corpus, for computational work
+
+The APIs give one resource at a time. For text analysis over many texts at once, the whole corpus is
+published on Hugging Face as a dataset ([scta/scta-corpus](https://huggingface.co/datasets/scta/scta-corpus):
+every text with its structure, and lemmatized versions), together with models trained on it
+([Doc2Vec](https://huggingface.co/scta/scta-doc2vec), [paragraph TF-IDF](https://huggingface.co/scta/scta-para-tfidf)).
+The Python package [scta-scikit](../scta-scikit/) downloads them and loads documents at any level of a
+text's structure (work, book, question, paragraph), for keyword-in-context search, statistics and
+similarity.
+
+```bash
+pip install scta-scikit
+scta download
+scta search trinitas --toplevel augustinedetrinitate
 ```
 
 ## The texts themselves
