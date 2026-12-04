@@ -61,6 +61,14 @@ ref = "main"
 path = "docs/oai.md"
 local = "../scta-api"
 [[section.group.page]]
+slug = "mcp"
+title = "MCP server for language models"
+description = "Connect Claude or another AI assistant to the SCTA: read, search and cite the Latin texts by their SCTA ids."
+repo = ""                      # scta-api has no GitHub remote yet: imported from the local checkout only
+ref = "main"
+path = "docs/mcp.md"
+local = "../scta-api"
+[[section.group.page]]
 slug = "interpretation-api"
 title = "Interpretation API"
 description = "Generated summaries, claims and concepts for SCTA texts, from a paragraph up to a whole work."
