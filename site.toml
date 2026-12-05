@@ -6,8 +6,8 @@
 # Optional on any page: title, description. See content/docs/writing-docs.md.
 
 [site]
-# This repository on GitHub, for "edit this page" links on pages written here. Empty until it has a remote.
-repo = ""
+# This repository on GitHub, for "edit this page" links on pages written here.
+repo = "scta/scta-docs"
 ref = "main"
 
 # ---------------------------------------------------------------- docs
@@ -45,18 +45,42 @@ file = "content/docs/contributing/pull-requests.md"
 [[section.group]]
 title = "APIs"
 [[section.group.page]]
+slug = "corpus-api"
+title = "Corpus API"
+description = "The Latin text of any SCTA resource, paragraph by paragraph; the structure of works; full-text search of the whole corpus."
+repo = "scta/scta-api"
+ref = "main"
+path = "docs/corpus-api.md"
+local = "../scta-api"
+[[section.group.page]]
 slug = "resource-api"
 title = "Resource API"
 description = "Every SCTA resource as JSON-LD, Turtle, RDF/XML or N-Triples, at its own URI."
-repo = ""                      # scta-api has no GitHub remote yet: imported from the local checkout only
+repo = "scta/scta-api"
 ref = "main"
 path = "docs/resource-api.md"
+local = "../scta-api"
+[[section.group.page]]
+slug = "lines-api"
+title = "Lines API"
+description = "Where each line of a manuscript is on its page image, what it says, and where a paragraph or a few of its words are on the pages."
+repo = "scta/scta-api"
+ref = "main"
+path = "docs/lines-api.md"
+local = "../scta-api"
+[[section.group.page]]
+slug = "iiif"
+title = "IIIF"
+description = "Manifests and collections for any IIIF viewer, with every transcribed line on the page and search within a codex."
+repo = "scta/scta-api"
+ref = "main"
+path = "docs/iiif.md"
 local = "../scta-api"
 [[section.group.page]]
 slug = "oai"
 title = "OAI-PMH"
 description = "The SCTA's records for library aggregators such as WorldCat."
-repo = ""
+repo = "scta/scta-api"
 ref = "main"
 path = "docs/oai.md"
 local = "../scta-api"
@@ -64,7 +88,7 @@ local = "../scta-api"
 slug = "mcp"
 title = "MCP server for language models"
 description = "Connect Claude or another AI assistant to the SCTA: read, search and cite the Latin texts by their SCTA ids."
-repo = ""                      # scta-api has no GitHub remote yet: imported from the local checkout only
+repo = "scta/scta-api"
 ref = "main"
 path = "docs/mcp.md"
 local = "../scta-api"

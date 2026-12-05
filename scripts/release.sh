@@ -8,8 +8,8 @@
 #
 # tag defaults to <date>-<commit> (e.g. 2026-11-28-45481bb). Then deploy from scta-nomad:
 #   scripts/deploy.sh scta-docs -var image_tag=<tag>
-# --remote imports every page from GitHub instead of local checkouts (only once the imported repos
-# have remotes; today scta-api and scta-interpretation are local-only and would be skipped).
+# --remote imports every page from GitHub instead of local checkouts (today scta-interpretation is
+# local-only and would be skipped).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

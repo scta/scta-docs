@@ -1,6 +1,6 @@
 ---
 title: "Using the data"
-description: "Look up any resource by its URI, in HTML or RDF; query the graph; load manuscripts in a IIIF viewer; read summaries of the texts; download the whole corpus."
+description: "Look up any resource by its URI; read and search the texts; query the graph; see the manuscripts line by line, in a IIIF viewer or through the lines API; read summaries; connect an AI assistant; download the whole corpus."
 ---
 ## Every URI dereferences
 
@@ -28,6 +28,21 @@ A description contains every statement about the resource, plus the titles of th
 to, so a client can label links without further requests. The details, and the JSON-LD shape, are in
 the [resource API](../resource-api/) documentation.
 
+## Read and search the texts
+
+The [corpus API](../corpus-api/) gives the text of any resource, from a whole work down to a paragraph or a few
+words of one, paragraph by paragraph, as JSON, CSV, plain text or the TEI itself:
+
+```bash
+curl 'https://scta.info/api/corpus/v1/texts/l1-cpspfs?format=txt'
+```
+
+It also searches every text in the archive, with filters by author, work or part of a work, and facets:
+
+```bash
+curl 'https://scta.info/api/corpus/v1/search?q="potentia absoluta"&author=peter-plaoul'
+```
+
 ## Query the whole graph
 
 The SPARQL endpoint at [sparql.scta.info](https://sparql.scta.info) holds the complete graph. For
@@ -44,11 +59,20 @@ SELECT ?expression ?title WHERE {
 
 The classes and properties are documented in the [SCTA RDF schema](../rdf-classes/).
 
-## Manuscript images (IIIF)
+## Manuscripts, line by line
 
 Manuscripts and their transcriptions are published as IIIF Presentation manifests, so any IIIF viewer
-can show them. Start from the collection: `https://scta.info/iiif/scta/collection`, or the collection for
-one text, such as `https://scta.info/iiif/lectio1/collection`.
+can show them. Start from the collection, `https://scta.info/api/iiif/v2/scta/collection`, or the collection
+for one text, such as `https://scta.info/api/iiif/v2/lectio1/collection`. Where the SCTA has the position of
+every line, the manifests mark each line on the page with its text and can search within the codex
+([IIIF](../iiif/)). The older addresses under `https://scta.info/iiif/` still work.
+
+The [lines API](../lines-api/) gives the same data directly: each line's box on the page image and its text,
+and where a paragraph, or a few of its words, is on the pages of a witness.
+
+```bash
+curl 'https://scta.info/api/lines/v1/zones/ddsliv-b1omap-d1e560/cod-d04s02'
+```
 
 ## Summaries of the texts
 
@@ -61,9 +85,15 @@ the sections worth reading in full.
 curl 'https://scta.info/api/interpretation/v1/interpretations/ta-l1d37q1?field=summary'
 ```
 
+## Ask an AI assistant
+
+The SCTA's [MCP server](../mcp/) lets Claude and other AI assistants read, search and cite the texts while
+they answer you, by their SCTA ids, instead of answering from memory. Add `https://scta.info/mcp` as a
+connector; no account or key is needed.
+
 ## The whole corpus, for computational work
 
-The APIs give one resource at a time. For text analysis over many texts at once, the whole corpus is
+The APIs answer one request at a time. For text analysis over many texts at once, the whole corpus is
 published on Hugging Face as a dataset ([scta/scta-corpus](https://huggingface.co/datasets/scta/scta-corpus):
 every text with its structure, and lemmatized versions), together with models trained on it
 ([Doc2Vec](https://huggingface.co/scta/scta-doc2vec), [paragraph TF-IDF](https://huggingface.co/scta/scta-para-tfidf)).

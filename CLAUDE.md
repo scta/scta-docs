@@ -21,4 +21,4 @@ the ecosystem.
 - **Deploy:** `scripts/release.sh [--push]` builds `dist/` and the nginx image; the Nomad job is
   `../scta-nomad/jobs/scta-docs.nomad` (`scta-docs.nomad` here is a symlink; deploy from scta-nomad).
   Pushing the image and deploying are the user's call. See README "Deploy".
-- Git: local repo, no remote yet; don't push.
+- Git: public at github.com/scta/scta-docs (since 2026-12-05).

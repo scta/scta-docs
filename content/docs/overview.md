@@ -20,8 +20,10 @@ never depends on one viewer.
    item), Codex Description Files for manuscripts and printed editions, and the prosopography.
 3. **A nightly build** reads all of it into one RDF graph, following the
    [SCTA RDF schema](../rdf-classes/), and loads it into a SPARQL endpoint.
-4. **Services** serve the graph: every resource's [description](../resource-api/) at its own URI, IIIF
-   manifests for the manuscripts, the texts themselves, and [OAI-PMH](../oai/) for library aggregators.
+4. **Services** serve the graph and the texts: every resource's [description](../resource-api/) at its own
+   URI, the texts themselves and search over them ([corpus API](../corpus-api/)), the manuscripts line by line
+   ([lines API](../lines-api/), [IIIF](../iiif/)), [OAI-PMH](../oai/) for library aggregators, and an
+   [MCP server](../mcp/) for AI assistants.
 5. **Viewers** display it: the [LombardPress Reader](https://reader.lombardpress.org), the
    [SCTA Reading Room](https://scta.lombardpress.org), [Mirador](https://mirador.scta.info) for manuscript
    images. Every catalogue page links to the viewers that can show that resource.

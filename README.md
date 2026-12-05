@@ -53,8 +53,8 @@ in `../.claude/launch.json`. Links to the rest of the site (header, footer) go t
 ```
 
 Every import from GitHub at its `ref`, failing on any warning (missing source, unresolvable link). This
-is the goal for published builds; until scta-theme, scta-api and scta-interpretation have GitHub
-remotes, releases build from the local checkouts instead (below).
+is the goal for published builds; until scta-interpretation has a GitHub remote, releases build from the
+local checkouts instead (below).
 
 ```bash
 .venv/bin/pytest
@@ -79,15 +79,15 @@ A content change is a new image: commit, `release.sh --push`, deploy.
   local-only checkouts. The image holds no Python.
 - The job file is `../scta-nomad/jobs/scta-docs.nomad`; `scta-docs.nomad` here is a gitignored symlink
   to it (`../scta-nomad/scripts/link-apps.sh`). Deploy from scta-nomad, not from here.
-- Links to the rest of the site (`/`, `/resource/...`, `/api/...`) are root-relative, so they work once
-  scta-catalogue and scta-api are deployed on scta.info; until then they reach the old scta-site.
+- Links to the rest of the site (`/`, `/resource/...`, `/api/...`) are root-relative, so they reach whichever
+  app Traefik routes each path to on scta.info.
 - nginx answers `/health` for the Nomad check, redirects `/docs` → `/docs/` with a relative `Location`,
   and serves `404.html` (built with the site) for missing pages.
 
 ## Notes
 
-- scta-api and scta-interpretation have no GitHub remote yet, so their pages (resource API, OAI-PMH, interpretation API) import only from the local
-  checkout; a `--remote` build skips them with a warning.
+- scta-interpretation has no GitHub remote yet, so its page (interpretation API) imports only from the local
+  checkout; a `--remote` build skips it with a warning.
 - Imported content still has upstream gaps (e.g. links to `#expressiondivision` in the RDF schema, which
   has no such heading). Fix them in their repositories.
 - Not yet: search (e.g. Pagefind over `dist/`), a sitemap, the scta-community blog, its older
