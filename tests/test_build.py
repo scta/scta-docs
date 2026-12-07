@@ -144,6 +144,6 @@ def test_404_page_links_root_relative(site):
 def test_section_cards_name_the_source_repository(site):
     out, report = site
     if not any(p.slug == "interpretation-api" for p in report.pages):
-        pytest.skip("scta-interpretation checkout not available")
+        pytest.skip("scta-api checkout not available")
     html = (out / "docs/index.html").read_text()
-    assert "From scta-interpretation" in html
+    assert "From scta/scta-api" in html or "From scta-api" in html

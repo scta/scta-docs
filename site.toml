@@ -96,10 +96,10 @@ local = "../scta-api"
 slug = "interpretation-api"
 title = "Interpretation API"
 description = "Generated summaries, claims and concepts for SCTA texts, from a paragraph up to a whole work."
-repo = ""                      # scta-interpretation has no GitHub remote yet: local checkout only
+repo = "scta/scta-api"
 ref = "main"
-path = "docs/api.md"
-local = "../scta-interpretation"
+path = "docs/interpretation-api.md"
+local = "../scta-api"
 
 [[section.group]]
 title = "Datasets and libraries"

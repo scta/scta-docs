@@ -53,8 +53,7 @@ in `../.claude/launch.json`. Links to the rest of the site (header, footer) go t
 ```
 
 Every import from GitHub at its `ref`, failing on any warning (missing source, unresolvable link). This
-is the goal for published builds; until scta-interpretation has a GitHub remote, releases build from the
-local checkouts instead (below).
+is the goal for published builds; releases still build from the local checkouts (below).
 
 ```bash
 .venv/bin/pytest
@@ -86,8 +85,6 @@ A content change is a new image: commit, `release.sh --push`, deploy.
 
 ## Notes
 
-- scta-interpretation has no GitHub remote yet, so its page (interpretation API) imports only from the local
-  checkout; a `--remote` build skips it with a warning.
 - Imported content still has upstream gaps (e.g. links to `#expressiondivision` in the RDF schema, which
   has no such heading). Fix them in their repositories.
 - Not yet: search (e.g. Pagefind over `dist/`), a sitemap, the scta-community blog, its older

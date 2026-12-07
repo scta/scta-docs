@@ -1,6 +1,6 @@
 # scta-docs: the built static site in nginx. No Python here: dist/ is built before the image
-# (scripts/release.sh), because the build reads scta-theme and local checkouts (scta-api,
-# scta-interpretation) that have no GitHub remote yet. A content update is a new image.
+# (scripts/release.sh), because the build reads scta-theme and the local checkouts of the repos whose
+# docs it imports. A content update is a new image.
 # The cluster is x86_64; on an Apple Silicon Mac build with --platform linux/amd64 (release.sh does).
 FROM nginx:1.27-alpine
 
