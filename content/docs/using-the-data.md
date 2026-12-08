@@ -74,6 +74,18 @@ and where a paragraph, or a few of its words, is on the pages of a witness.
 curl 'https://scta.info/api/lines/v1/zones/ddsliv-b1omap-d1e560/cod-d04s02'
 ```
 
+## Quotations and references
+
+The [citations API](../citations-api/) gives the quotations and references that editors have marked in
+the texts, and what each one cites, down to the cited words. Ask who quotes a paragraph, a Bible verse or a
+few words of a passage, or what a question or a whole work quotes; list the citations, or count them by
+paragraph or by work. It is the same data the SPARQL endpoint holds, in a form that is easier to ask.
+
+```bash
+curl 'https://scta.info/api/citations/v1/to/pll1d1c1-vanspv@1-20'
+curl 'https://scta.info/api/citations/v1/from/graciliscommentary?group=work'
+```
+
 ## Summaries of the texts
 
 The [interpretation API](../interpretation-api/) gives, for a paragraph, a question, a distinction or a

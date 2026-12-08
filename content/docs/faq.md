@@ -48,6 +48,8 @@ linked-data clients, so you can link to SCTA resources and fetch their descripti
 - the [MCP server](../mcp/) lets Claude and other AI assistants read, search and cite the texts;
 - the [interpretation API](../interpretation-api/) gives short generated summaries, claims and concepts
   for parts of the texts, from a paragraph up to a whole work;
+- the [citations API](../citations-api/) gives the quotations and references editors have marked in the
+  texts, with what each cites down to the cited words: who quotes a passage, and what a work quotes;
 - the TEI texts themselves are on GitHub, in [scta-texts](https://github.com/scta-texts);
 - for computational work over many texts at once, the whole corpus and models trained on it are on
   [Hugging Face](https://huggingface.co/datasets/scta/scta-corpus), and the Python package
