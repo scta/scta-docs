@@ -100,6 +100,14 @@ repo = "scta/scta-api"
 ref = "main"
 path = "docs/interpretation-api.md"
 local = "../scta-api"
+[[section.group.page]]
+slug = "similarity-api"
+title = "Similarity API"
+description = "The texts most like any work, question or paragraph, by what they say, whom they cite or what they ask; and where a passage's wording is reused."
+repo = ""                      # scta-vector-service has no GitHub remote yet: local checkout only
+ref = "no-weaviate"
+path = "docs/similarity-api.md"
+local = "../scta-vector-service"
 
 [[section.group]]
 title = "Datasets and libraries"
