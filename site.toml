@@ -228,6 +228,9 @@ key = "policies"
 slug = "policy/membership"
 file = "content/community/policy/membership.md"
 [[section.group.page]]
+slug = "policy/privacy"
+file = "content/community/policy/privacy.md"
+[[section.group.page]]
 slug = "policy/cla"
 file = "content/community/policy/cla.md"
 [[section.group.page]]
